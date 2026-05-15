@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  color-scheme: dark;
+  --radius: 0.625rem;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ink text-slate-200 antialiased;
+  font-feature-settings: "ss01" on, "cv01" on, "tnum" on;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Tabular numbers for all price/metric displays */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+a {
+  @apply text-inherit no-underline;
+}
+
+::selection {
+  background: rgba(59, 158, 255, 0.25);
+}
+
+/* Thin scrollbars that feel native */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(59, 158, 255, 0.2) transparent;
+}
+
+*::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(59, 158, 255, 0.18);
+  border-radius: 3px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 158, 255, 0.35);
+}
+
+input::placeholder {
+  color: rgb(107 122 141 / 0.8);
+}
+
+/* Focus ring style */
+*:focus-visible {
+  outline: 1.5px solid rgba(59, 158, 255, 0.5);
+  outline-offset: 2px;
+}
+
+@keyframes loading-bar {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(320%);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Utility: gradient border (used for primary panels) */
+@layer components {
+  /* Professional table styling */
+  .data-table th {
+    @apply px-3 py-2 text-left text-xs font-medium;
+    color: #6b7a8d;
+    letter-spacing: 0.02em;
+  }
+
+  .data-table td {
+    @apply px-3 py-2.5 text-sm;
+  }
+
+  .data-table tr {
+    border-bottom: 1px solid #1e2a3a;
+    @apply transition-colors;
+  }
+
+  .data-table tbody tr:hover {
+    background-color: #1a2230;
+  }
+
+  /* Metric labels — smaller, professional */
+  .metric-label {
+    @apply text-2xs font-medium uppercase tracking-wide;
+    color: #6b7a8d;
+  }
+
+  .metric-value {
+    @apply text-sm font-semibold text-white tabular-nums;
+  }
+}
+
+@layer utilities {
+  .border-gradient {
+    border: 1px solid transparent;
+    background-clip: padding-box;
+    background-origin: border-box;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.2s ease-out;
+  }
+}

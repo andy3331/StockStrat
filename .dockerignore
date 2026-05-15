@@ -1,0 +1,15 @@
+.git
+.gitignore
+.claude
+node_modules
+apps/web/.next
+apps/api/.venv
+apps/api/__pycache__
+apps/api/.pytest_cache
+apps/api/.tmp
+packages/*/node_modules
+pytest-cache-files-*
+**/__pycache__
+**/*.pyc
+Dockerfile*
+docker-compose*.yml
